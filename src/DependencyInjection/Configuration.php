@@ -53,12 +53,7 @@ final class Configuration implements ConfigurationInterface
         'yolo',
     ];
 
-    private const DEFAULT_OPTIONS = [
-        'configDir' => '%psysh.base_dir%/config',
-        'dataDir' => '%psysh.base_dir%/data',
-        'runtimeDir' => '%psysh.base_dir%/runtime',
-        'historyFile' => '%psysh.base_dir%/history',
-    ];
+    private const DEFAULT_OPTIONS = [];
 
     public function getConfigTreeBuilder(): TreeBuilder
     {
