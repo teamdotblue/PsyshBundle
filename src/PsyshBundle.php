@@ -18,7 +18,7 @@ use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 use TeamDotBlue\PsyshBundle\DependencyInjection\Compiler\AddPsyshVariablePass;
-use ReflectionClass;
+use Reflector;
 
 final class PsyshBundle extends Bundle
 {
@@ -48,7 +48,7 @@ final class PsyshBundle extends Bundle
             9,
         );
 
-        $container->registerAttributeForAutoconfiguration(AsPsyshVariable::class, static function (ChildDefinition $definition, AsPsyshVariable $attribute, ReflectionClass $reflector): void {
+        $container->registerAttributeForAutoconfiguration(AsPsyshVariable::class, static function (ChildDefinition $definition, AsPsyshVariable $attribute, Reflector $reflector): void {
             $definition->addTag(self::VARIABLE_TAG, get_object_vars($attribute));
         });
     }
