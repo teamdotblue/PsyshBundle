@@ -13,5 +13,4 @@ parameters:
     - path: 'tests/Command/PsyshCommandIntegrationTest.php'
       message: '#Call to an undefined method .+Application::(add|addCommand)\(\)#'
       reportUnmatched: false
-    - path: 'src/PsyshBundle.php'
-      message: '#ReflectionClass\): void given#'
+
