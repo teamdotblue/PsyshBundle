@@ -53,8 +53,6 @@ final class Configuration implements ConfigurationInterface
         'yolo',
     ];
 
-    private const DEFAULT_OPTIONS = [];
-
     public function getConfigTreeBuilder(): TreeBuilder
     {
         $treeBuilder = new TreeBuilder('psysh');
@@ -83,10 +81,6 @@ final class Configuration implements ConfigurationInterface
         foreach (self::AVAILABLE_OPTIONS as $option) {
             $node = $config->variableNode($option)
                 ->info(sprintf('Set the value for `' . \Psy\Configuration::class . '::set%s`', ucfirst($option)));
-
-            if (array_key_exists($option, self::DEFAULT_OPTIONS)) {
-                $node->defaultValue(self::DEFAULT_OPTIONS[$option]);
-            }
         }
 
         return $treeBuilder;
